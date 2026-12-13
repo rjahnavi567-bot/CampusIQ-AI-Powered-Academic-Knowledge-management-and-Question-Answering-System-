@@ -400,26 +400,6 @@ Description: Shows images extracted from uploaded academic textbooks and other l
 
 Screenshot: `Extracted images of uploaded file.png`
 
-
-## 📸 Screenshots
-
-### 1. Dashboard
-Displays the main application interface and navigation.
-Screenshot: `Screenshots/dashboard/dashboard.png`
-
-### 2. Document Upload
-Shows the academic document upload interface.
-Screenshot: `Screenshots/document-management/document-upload.png`
-
-### 3. AI Question Answering
-Demonstrates question submission and AI-generated responses.
-Screenshot: `Screenshots/question-answering/ask-interface.png`
-
-### 4. Admin Dashboard
-Shows administrative statistics and document management.
-Screenshot: `Screenshots/admin-dashboard/admin-dashboard.png`
-
-
 ---
 
 ## 📈 Architecture and Performance Figures
