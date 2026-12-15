@@ -1,21 +1,21 @@
 # 🎓 CampusIQ
 ### AI-Powered Academic Knowledge Management and Question-Answering System
 
-> An AI-powered academic intelligence platform that uses Retrieval-Augmented Generation (RAG), semantic search, document processing, and multimodal AI techniques to help users retrieve information from uploaded academic resources.
+> An AI-powered academic intelligence platform that combines Retrieval-Augmented Generation (RAG), semantic search, document processing, and multimodal AI to help users retrieve information from their uploaded academic resources.
 
 ---
 
 ## 📖 Project Overview
 
-**CampusIQ** is an AI-powered academic knowledge management and question-answering platform designed to make information retrieval from academic documents faster and more context-aware.
+**CampusIQ** is an AI-powered academic knowledge management and question-answering platform designed to make information retrieval from academic documents faster, easier, and more context-aware.
 
 Students, faculty members, and researchers often work with large collections of textbooks, lecture notes, presentations, and other educational resources. Manually searching through these documents can be time-consuming.
 
 General-purpose AI assistants may also generate responses that are unrelated to a user's prescribed academic materials.
 
-CampusIQ addresses this problem through a **Retrieval-Augmented Generation (RAG)** architecture. Users upload academic documents, select relevant resources, and ask questions in natural language.
+CampusIQ addresses these challenges through a **Retrieval-Augmented Generation (RAG)** architecture. Users can upload academic documents, select relevant resources, and ask questions in natural language.
 
-The system processes document content, generates semantic embeddings, retrieves relevant information, reranks candidate results, and uses a Large Language Model through the Groq API to generate answers based on the retrieved context.
+The system extracts text and visual content, generates semantic embeddings, retrieves relevant information, reranks candidate results, and uses a Large Language Model through the Groq API to generate responses based on the retrieved context.
 
 The application also provides source references and confidence scores to help users understand and evaluate generated responses.
 
@@ -28,10 +28,11 @@ The application also provides source references and confidence scores to help us
 
 - 📄 Upload academic documents in PDF, DOCX, PPTX, TXT, PNG, JPG, and JPEG formats.
 - 📦 Support document uploads up to 50 MB per file.
-- 🤖 AI-powered academic question answering using RAG.
+- 🤖 AI-powered academic question answering using Retrieval-Augmented Generation (RAG).
 - 🔍 Hybrid semantic retrieval and Cross-Encoder reranking.
 - 🧠 Text embedding generation using BAAI/bge-small-en-v1.5.
 - 🖼️ Image embedding generation using CLIP ViT-B/32.
+- 🗃️ Vector storage and semantic retrieval using ChromaDB and Qdrant.
 - 📚 Automatic extraction and processing of academic document content.
 - 🔎 OCR support using Tesseract.
 - 🧩 Document-layout and visual-region detection using DocLayout-YOLO.
@@ -51,33 +52,35 @@ CampusIQ follows a modular architecture that combines frontend development, back
 
 ### High-Level Workflow
 
-**Document Processing Pipeline**
+#### Document Processing Pipeline
 
 1. User uploads an academic document.
-2. Backend validates the file.
-3. Text and visual content are extracted.
+2. Backend validates the uploaded file.
+3. Text and visual content are extracted from the document.
 4. OCR is applied where required.
 5. Extracted text is divided into semantic chunks.
-6. Text and image embeddings are generated.
-7. Structured information and vector representations are stored.
-8. Processed documents become available for retrieval.
+6. Text embeddings are generated using BAAI/bge-small-en-v1.5.
+7. Image embeddings are generated using CLIP ViT-B/32.
+8. Structured application data and vector representations are stored in their respective databases.
+9. Processed documents become available for retrieval.
 
-**Question-Answering Pipeline**
+#### Question-Answering Pipeline
 
 1. User enters a natural-language question.
 2. User selects one or more academic documents.
 3. The query is converted into an embedding.
-4. Relevant document chunks are retrieved.
-5. Candidate results are reranked using a Cross-Encoder.
-6. Retrieved content is supplied as context to the LLM.
-7. Groq API generates a natural-language response.
-8. The application displays the answer, source reference, and confidence score.
+4. Relevant document content is retrieved using semantic search.
+5. Image-related information can also be retrieved through image embeddings.
+6. Candidate results are reranked using a Cross-Encoder.
+7. Retrieved content is supplied as context to the LLM.
+8. Groq API generates a natural-language response.
+9. The application displays the answer, source reference, and confidence score.
 
 ### Architecture Diagram
 
-**Figure: End-to-End Architecture.png**
+**End-to-End Architecture**
 
-Description: Illustrates the complete CampusIQ architecture, including document upload, processing, embedding generation, retrieval, reranking, and AI answer generation.
+![CampusIQ End-to-End Architecture](screenshots/architecture/01-end-to-end-architecture.png)
 
 ---
 
@@ -93,7 +96,8 @@ Description: Illustrates the complete CampusIQ architecture, including document 
 | ASGI Server | Uvicorn |
 | ORM | SQLAlchemy |
 | Relational Database | PostgreSQL |
-| Vector Storage | ChromaDB |
+| Text Vector Database | ChromaDB |
+| Image Vector Database | Qdrant |
 | LLM Integration | Groq API |
 | Text Embeddings | BAAI/bge-small-en-v1.5 |
 | Image Embeddings | CLIP ViT-B/32 |
@@ -112,19 +116,24 @@ Description: Illustrates the complete CampusIQ architecture, including document 
 
 ## 📂 Project Structure
 
-The repository maintains separate frontend and backend application directories.
+The repository maintains separate frontend and backend application directories, along with documentation screenshots and testing resources.
 
 ```text
 CampusIQ-AI-Powered-Academic-Knowledge-management-and-Question-Answering-System-/
 │
 ├── backend/
-│   └── Backend application, APIs, processing and AI modules
+│   └── Backend application, APIs, document processing and AI modules
 │
 ├── frontend/
 │   └── React frontend application
 │
-├── Screenshots/
-│   └── Application screenshots and architecture figures
+├── screenshots/
+│   ├── Authentication/
+│   ├── analytics/
+│   ├── architecture/
+│   ├── dashboard/
+│   ├── document-management/
+│   └── question-answering/
 │
 ├── testing/
 │   └── Testing resources
@@ -135,7 +144,7 @@ CampusIQ-AI-Powered-Academic-Knowledge-management-and-Question-Answering-System-
 └── README.md
 ```
 
-Note: This is a high-level overview. Refer to the actual folders for the complete implementation structure.
+**Note:** This is a high-level overview. Refer to the actual repository folders for the complete implementation structure.
 
 ---
 
@@ -167,6 +176,8 @@ cd CampusIQ-AI-Powered-Academic-Knowledge-management-and-Question-Answering-Syst
 ```
 
 ### 2. Set Up the Python Virtual Environment
+
+From the repository root:
 
 ```bash
 python -m venv venv
@@ -204,7 +215,7 @@ Update the database connection details in the backend environment configuration.
 
 Create a `.env` file inside the backend directory.
 
-Example:
+Example configuration:
 
 ```env
 DATABASE_URL=postgresql://username:password@localhost:5432/academic_db
@@ -234,6 +245,8 @@ npm install
 
 ## ▶️ Running the Application
 
+The frontend and backend must be started in separate terminals.
+
 ### Start the Backend
 
 Open a terminal at the repository root, activate the Python virtual environment, and run:
@@ -257,7 +270,7 @@ http://127.0.0.1:8000/docs
 
 ### Start the Frontend
 
-Open another terminal:
+Open another terminal at the repository root:
 
 ```bash
 cd frontend
@@ -266,13 +279,11 @@ npm run dev
 
 Open the local frontend address displayed by Vite in the terminal.
 
-**Note:** These commands reflect the existing README's backend entry point and the Vite-based frontend setup. Confirm the actual entry point, frontend scripts, and configuration in the repository before publishing installation instructions as final.
-
 ---
 
 ## 🔍 Retrieval Pipeline
 
-CampusIQ combines document processing, embedding generation, semantic retrieval, and reranking.
+CampusIQ combines document processing, embedding generation, semantic retrieval, and reranking to retrieve relevant academic information.
 
 | Stage | Technology / Approach |
 |---|---|
@@ -287,21 +298,32 @@ CampusIQ combines document processing, embedding generation, semantic retrieval,
 | Image Embedding | CLIP ViT-B/32 |
 | Text Vector Dimension | 384 |
 | Image Vector Dimension | 512 |
-| Vector Search | ChromaDB |
+| Text Vector Storage and Search | ChromaDB |
+| Image Vector Storage and Search | Qdrant |
 | Reranking | Cross-Encoder |
 | Answer Generation | Groq API |
 
+### Vector Database Responsibilities
+
+**ChromaDB**
+
+ChromaDB is used to store text embeddings and support semantic retrieval of relevant academic text content.
+
+**Qdrant**
+
+Qdrant is used to store image embeddings generated using CLIP ViT-B/32. These vector representations support semantic search for relevant visual content extracted from academic documents.
+
 ### Retrieval-Augmented Generation
 
-The general answer-generation process is:
+The general answer-generation process can be represented as:
 
-\[
+$$
 Answer = LLM(Query, RetrievedContext)
-\]
+$$
 
 The retrieved context is obtained from the selected academic documents and supplied to the language model.
 
-This architecture is intended to improve context relevance and reduce unsupported answers. However, retrieval errors and LLM hallucinations may still occur.
+The retrieval and reranking stages are intended to improve context relevance and reduce unsupported answers. However, retrieval errors and LLM hallucinations may still occur.
 
 ---
 
@@ -330,101 +352,87 @@ The following values represent the recorded document-processing evaluation datas
 | Semantic Chunks | 420.47 |
 | Vector Embeddings | 615.23 |
 
-These figures describe document-processing results. They should not be interpreted as retrieval-accuracy percentages or guaranteed answer-quality measurements.
+These figures describe document-processing results from the recorded dataset. They should not be interpreted as retrieval-accuracy percentages, response-time measurements, or guaranteed answer-quality results.
 
 ---
 
 ## 📸 Application Screenshots
 
-The following screenshots demonstrate the main application interfaces and workflows.
+This section showcases the CampusIQ web application's user interface, document management capabilities, AI-powered question-answering workflow, processing analytics, and system architecture.
 
-### 1. Dashboard
+### 1. Authentication
 
-Description: The central homepage showing navigation, document statistics, and an overview of application modules.
+Demonstrates the authentication interfaces used to access the CampusIQ platform.
 
-Screenshot: `Dashboard.png`
-
-### 2. Document Upload
-
-Description: Demonstrates the successful upload and renaming of an academic PDF before processing.
-
-Screenshot: `PDF file successfully uploaded and saved with new title.png`
-
-### 3. Uploaded Documents
-
-Description: Displays uploaded academic resources with subject information, processing status, and document-management options.
-
-Screenshot: `Uploaded_documents_page.png`
-
-### 4. Document Management Page
-
-Description: Shows uploaded documents and their metadata, including available actions such as viewing and deleting documents.
-
-Screenshot: `Documents Page – A page with all uploaded files.png`
-
-### 5. Document Viewer
-
-Description: Demonstrates opening and reading an uploaded academic document within the application.
-
-Screenshot: `View Page result – A uploaded file opened after clicking view button.png`
-
-### 6. AI Question Answering
-
-Description: Shows how users submit academic questions and receive AI-generated answers based on retrieved academic content.
-
-Screenshot: `Ask Page – Question & Answering Page.png`
-
-### 7. Modern Ask Interface
-
-Description: Demonstrates the redesigned question-answering interface and context-aware AI responses.
-
-Screenshot: `Ask_page.png`
-
-### 8. Question History
-
-Description: Displays previously submitted questions and their generated answers.
-
-Screenshot: `Question History Page – A Page containing all asked questions with answers.png`
-
-Note: Chat history is currently shared across users. Individual user-specific conversation histories are a planned enhancement.
-
-### 9. Statistics Dashboard
-
-Description: Presents document-processing metrics, including documents, chunks, embeddings, and extracted images.
-
-Screenshot: `Statistics.png`
-
-### 10. Extracted Images
-
-Description: Shows images extracted from uploaded academic textbooks and other learning materials.
-
-Screenshot: `Extracted images of uploaded file.png`
-
----
-
-## 📈 Architecture and Performance Figures
-
-The repository includes supporting figures for understanding the architecture and document-processing results.
-
-| Figure | Description |
+| Screenshot | Description |
 |---|---|
-| `End-to-End Architecture.png` | Complete document-processing and RAG workflow |
-| `Logical Database Design and Architecture.png` | Logical relationship between application storage components |
-| `Average Processing Metrics per Document.png` | Average pages, chunks, embeddings, and images per document |
-| `Bar_Graph_of_Chunking Performance Analysis.png` | Semantic chunking analysis |
-| `Pie_chart_Document Upload Status.png` | Document upload status distribution |
-| `Documents Table Data.png` | Example document table data |
-| `document_images Table Data.png` | Example extracted-image table data |
+| [01-registration.png](screenshots/Authentication/01-registration.png) | Displays the user registration interface for creating a new CampusIQ account. |
+| [02-login.png](screenshots/Authentication/02-login.png) | Shows the login interface for authenticated access to the application. |
+
+### 2. Dashboard
+
+Showcases the main dashboard and the primary interfaces through which users interact with CampusIQ.
+
+| Screenshot | Description |
+|---|---|
+| [01-dashboard.png](screenshots/dashboard/01-dashboard.png) | Displays the main dashboard and provides an overview of the application's features. |
+| [02-upload-interface.png](screenshots/dashboard/02-upload-interface.png) | Shows the interface used to upload academic documents to the platform. |
+| [03-ask-interface.png](screenshots/dashboard/03-ask-interface.png) | Demonstrates the interface where users submit questions about their uploaded academic materials. |
+| [04-uploaded-documents-interface.png](screenshots/dashboard/04-uploaded-documents-interface.png) | Displays the interface for accessing and managing uploaded documents. |
+| [05-history-interface.png](screenshots/dashboard/05-history-interface.png) | Shows the question history interface containing previously submitted questions and generated answers. |
+
+### 3. Document Management
+
+Demonstrates the document upload, storage, and viewing functionalities.
+
+| Screenshot | Description |
+|---|---|
+| [01-document-upload.png](screenshots/document-management/01-document-upload.png) | Illustrates the document upload process for supported academic file formats. |
+| [02-uploaded-documents.png](screenshots/document-management/02-uploaded-documents.png) | Displays the list of uploaded documents available for document-based question answering. |
+| [03-document-viewer.png](screenshots/document-management/03-document-viewer.png) | Shows the document viewing interface for accessing an uploaded academic file. |
+
+### 4. AI-Powered Question Answering
+
+Highlights the Retrieval-Augmented Generation (RAG) workflow, generated responses, and source references.
+
+| Screenshot | Description |
+|---|---|
+| [01-ask-interface.png](screenshots/question-answering/01-ask-interface.png) | Shows the question submission interface for querying selected academic documents. |
+| [02-generated-answer.png](screenshots/question-answering/02-generated-answer.png) | Demonstrates an AI-generated response based on retrieved academic document content. |
+| [03-source-reference.png](screenshots/question-answering/03-source-reference.png) | Illustrates the source reference provided alongside an answer to help users identify supporting document content. |
+| [04-question-history.png](screenshots/question-answering/04-question-history.png) | Displays previously submitted questions and their corresponding answers. |
+
+### 5. Analytics and Processing Metrics
+
+Presents document-processing information, extracted visual content, and evaluation-related statistics.
+
+| Screenshot | Description |
+|---|---|
+| [01-uploaded-documents-in-folder.png](screenshots/analytics/01-uploaded-documents-in-folder.png) | Shows the folder structure used to store uploaded academic documents. |
+| [02-extracted-images.png](screenshots/analytics/02-extracted-images.png) | Demonstrates images and visual elements extracted from uploaded academic documents. |
+| [Statistics.png](screenshots/analytics/Statistics.png) | Displays application statistics and document-processing information. |
+| [Average Processing Metrics per Document](screenshots/analytics/stat-Average%20Processing%20Metrics%20per%20Document.png) | Presents average document-processing metrics, including pages, words, chunks, and embeddings. |
+| [Chunking Performance Analysis](screenshots/analytics/stat-Bar_Graph_of_Chunking%20Performance%20Analysis.png) | Visualizes the chunking performance analysis across the processed academic documents. |
+| [Document Upload Status](screenshots/analytics/stat-Pie_chart_Document%20Upload%20Status.png) | Illustrates the distribution of successful and unsuccessful document upload attempts. |
+
+### 6. System Architecture
+
+Illustrates the high-level application architecture and logical database design.
+
+| Diagram | Description |
+|---|---|
+| [01-end-to-end-architecture.png](screenshots/architecture/01-end-to-end-architecture.png) | Presents the end-to-end CampusIQ workflow, covering document upload, processing, retrieval, and AI-generated responses. |
+| [02-logical-database-architecture.png](screenshots/architecture/02-logical-database-architecture.png) | Illustrates the logical database architecture and relationships between the application's data entities. |
 
 ---
 
 ## 🗄️ Database Overview
 
-CampusIQ uses PostgreSQL for structured application data and ChromaDB for vector-based retrieval.
+CampusIQ uses PostgreSQL, ChromaDB, and Qdrant to manage structured application data and vector representations.
 
-### PostgreSQL
+### PostgreSQL — Relational Database
 
-The relational database stores structured information, including:
+PostgreSQL stores structured application information, including:
 
 - User records.
 - Uploaded document metadata.
@@ -432,15 +440,23 @@ The relational database stores structured information, including:
 - Document image information.
 - Other application-related records.
 
-### ChromaDB
+SQLAlchemy is used as the Object Relational Mapper (ORM) for database interaction.
 
-ChromaDB stores vector representations used by the semantic retrieval workflow.
+### ChromaDB — Text Vector Storage
+
+ChromaDB stores text embeddings generated using BAAI/bge-small-en-v1.5.
+
+These vector representations support semantic search and retrieval of relevant academic text chunks based on user queries.
+
+### Qdrant — Image Vector Storage
+
+Qdrant stores image embeddings generated using CLIP ViT-B/32.
+
+These image vectors support semantic search for relevant visual content extracted from academic documents.
 
 ### Logical Database Architecture
 
-**Figure: Logical Database Design and Architecture.png**
-
-Description: Illustrates the logical relationship between structured application records, document content, image information, and vector storage.
+![CampusIQ Logical Database Architecture](screenshots/architecture/02-logical-database-architecture.png)
 
 ---
 
@@ -454,6 +470,8 @@ The application includes the following security-related features:
 - Environment-variable-based API credential storage.
 
 Users should configure their own database credentials and Groq API key when running the application locally.
+
+Sensitive configuration files, passwords, and API credentials should not be committed to the repository.
 
 ---
 
@@ -502,7 +520,7 @@ B.Tech – Computer Science and Engineering
 **Organization:** GVP College of Engineering  
 **Internship Title:** Full Stack Development & Database Management Intern  
 **Period:** May 2026 – July 2026  
-**Duration:** 2 Months  
+**Duration:** 2 Months
 
 **Project Development:** Individually developed as part of the internship, with mentor guidance and feedback.
 
