@@ -80,7 +80,7 @@ CampusIQ follows a modular architecture that combines frontend development, back
 
 **End-to-End Architecture**
 
-![CampusIQ End-to-End Architecture](screenshots/architecture/01-end-to-end-architecture.png)
+[CampusIQ End-to-End Architecture](screenshots/architecture/01-end-to-end-architecture.png)
 
 ---
 
@@ -456,7 +456,7 @@ These image vectors support semantic search for relevant visual content extracte
 
 ### Logical Database Architecture
 
-![CampusIQ Logical Database Architecture](screenshots/architecture/02-logical-database-architecture.png)
+[CampusIQ Logical Database Architecture](screenshots/architecture/02-logical-database-architecture.png)
 
 ---
 
